@@ -1,0 +1,2 @@
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ImageLoadPerfTest")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ImageLoadPerfTest.Pages")]

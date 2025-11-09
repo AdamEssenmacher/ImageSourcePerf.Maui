@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:t="clr-namespace:ImageLoadPerfTest"
+             x:Class="ImageLoadPerfTest.MainPage"
+             x:Name="PageRef"
+             BindingContext="{Binding Source={RelativeSource Self}}"
+             x:DataType="t:MainPage">
+  <Grid RowDefinitions="Auto,Auto,Auto,*"
+        ColumnDefinitions="*,Auto,*"
+        RowSpacing="16">
+    <Grid BackgroundColor="Black"
+          Padding="16"
+          HorizontalOptions="Center"
+          Grid.ColumnSpan="3">
+      <t:FpsDisplay HorizontalTextAlignment="Center"
+                    FontSize="25"
+                    TextColor="Lime" />
+    </Grid>
+
+    <Grid Grid.Row="1"
+          Grid.Column="1"
+          ColumnDefinitions="*,Auto,Auto,*">
+      <Label Text="Use Skia: "
+             Grid.Column="1" />
+      <Switch IsToggled="{Binding UseSkia}"
+              Grid.Column="2" />
+    </Grid>
+
+    <VerticalStackLayout Grid.Row="2"
+                         Grid.ColumnSpan="3">
+      <Label Text="{Binding RefreshTimeMs, StringFormat='{0}ms'}"
+             HorizontalTextAlignment="Center" />
+      <Slider Minimum="16"
+              Maximum="2000"
+              
+              Value="{Binding RefreshTimeMs}"
+              WidthRequest="300"/>
+    </VerticalStackLayout>
+
+    <Grid Grid.Row="3"
+          Grid.Column="1"
+          BackgroundColor="DarkGray"
+          x:Name="ImagesContainer"
+          HorizontalOptions="Center"
+          VerticalOptions="Center" />
+  </Grid>
+</ContentPage>
